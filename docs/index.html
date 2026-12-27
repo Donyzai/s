@@ -4,87 +4,183 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muse 邀请码共享池 — 免费互助，双方各得 10 亿词元</title>
-<meta name="description" content="Muse 邀请码免费共享：复制邀请码，加入 Muse 后 48 小时内在设置里兑换，双方各得 10 亿 Muse 词元。也可以免登录提交你自己的邀请码互助。">
+<meta name="description" content="Muse 邀请码免费共享池：复制邀请码，加入 Muse 后 48 小时内在设置里兑换，双方各得 10 亿 Muse 词元。也可以提交你自己的邀请码互助，完全免费。">
+<meta property="og:title" content="Muse 邀请码共享池 — 免费互助">
+<meta property="og:description" content="复制邀请码，48 小时内兑换，双方各得 10 亿 Muse 词元。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Muse 邀请码共享池","description":"Free mutual sharing of Muse invite codes. Redeem within 48 hours of joining; both sides get 1 billion Muse tokens per Muse's invite terms."}
+</script>
 <style>
   :root{
     --bg:#0b1020; --card:#151b33; --card2:#1b2342; --text:#eef1ff; --muted:#9aa6cc;
-    --accent:#6ea8ff; --accent2:#9b7bff; --ok:#3ddc97; --border:#28315c;
+    --accent:#6ea8ff; --accent2:#9b7bff; --ok:#3ddc97; --warn:#ffc857; --border:#28315c;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:radial-gradient(1000px 500px at 50% -10%,#24306b 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
-  .wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px}
-  h1{font-size:34px;margin:0 0 10px;line-height:1.25}
+    background:radial-gradient(1100px 560px at 50% -10%,#27336e 0%,var(--bg) 62%);color:var(--text);min-height:100vh}
+  .wrap{max-width:960px;margin:0 auto;padding:44px 20px 80px}
+  .hero{text-align:center;margin-bottom:34px}
+  .hero .gift{font-size:52px;line-height:1}
+  h1{font-size:40px;margin:14px 0 12px;line-height:1.25}
   h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);line-height:1.7;margin:0 0 28px}
-  .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px}
-  .panel h2{margin:0 0 14px;font-size:19px}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .step{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px;line-height:1.65;font-size:14px;color:var(--muted)}
+  .sub{color:var(--muted);line-height:1.8;margin:0 auto;max-width:720px}
+  .sub b{color:var(--text)}
+  .hero-btns{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+  .stat .num{font-size:28px;font-weight:700}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-top:22px}
+  .panel h2{margin:0 0 16px;font-size:20px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .step{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px;line-height:1.7;font-size:14px;color:var(--muted)}
+  .step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;margin-bottom:10px}
   .step b{color:var(--text);display:block;margin-bottom:6px;font-size:15px}
   .row{display:flex;gap:10px;flex-wrap:wrap}
-  input{flex:1;min-width:160px;background:#0d1330;border:1px solid var(--border);border-radius:10px;
-    color:var(--text);padding:13px 14px;font-size:16px;outline:none;text-transform:uppercase;letter-spacing:2px}
-  input:focus{border-color:var(--accent)}
-  input.small{flex:0 0 150px;text-transform:none;letter-spacing:0}
+  input,select{background:#0d1330;border:1px solid var(--border);border-radius:10px;color:var(--text);
+    padding:13px 14px;font-size:16px;outline:none}
+  input:focus,select:focus{border-color:var(--accent)}
+  #codeInput{flex:1;min-width:180px;text-transform:uppercase;letter-spacing:3px;font-family:ui-monospace,Menlo,monospace}
+  #remainInput{width:160px}
+  #searchInput{flex:1;min-width:180px;text-transform:uppercase;letter-spacing:2px}
   button{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600;
-    padding:13px 22px;border-radius:10px;font-size:15px;cursor:pointer}
-  button:hover{opacity:.92}
-  button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;font-size:14px}
-  .hint{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
-  .msg{margin-top:12px;font-size:14px;line-height:1.6}
+    padding:13px 24px;border-radius:10px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,a.btn:hover{opacity:.92}
+  button:disabled{opacity:.55;cursor:wait}
+  .ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 18px;font-size:14px;font-weight:500}
+  a.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600;
+    padding:13px 24px;border-radius:10px;font-size:15px;text-decoration:none;display:inline-block}
+  a.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .hint{color:var(--muted);font-size:13px;line-height:1.75;margin-top:12px}
+  .msg{margin-top:12px;font-size:14px;line-height:1.65}
   .msg.ok{color:var(--ok)} .msg.err{color:#ff8a8a}
-  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
   .toolbar h2{margin:0}
-  .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-  .code-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:18px}
-  .code{font-size:26px;font-weight:700;letter-spacing:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .meta{color:var(--muted);font-size:13px;margin:8px 0 14px;line-height:1.6}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+  .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+  .code-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative}
+  .code-card.hot{border-color:var(--accent)}
+  .code{font-size:28px;font-weight:700;letter-spacing:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .meta{color:var(--muted);font-size:13px;margin:10px 0 16px;line-height:1.7}
   .badge{display:inline-block;background:rgba(61,220,151,.15);color:var(--ok);border-radius:999px;
-    padding:2px 10px;font-size:12px;margin-left:8px;vertical-align:middle;letter-spacing:0}
-  footer{color:var(--muted);font-size:13px;line-height:1.8;text-align:center;margin-top:36px}
+    padding:2px 11px;font-size:12px;margin-left:8px;vertical-align:middle}
+  .tag{position:absolute;top:14px;right:14px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff;font-size:12px;border-radius:999px;padding:3px 10px}
+  .card-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .faq details{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--muted);line-height:1.75;font-size:14px;margin:10px 0 2px}
+  .deadline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .deadline input{color-scheme:dark}
+  #deadlineOut{font-weight:600}
+  .warn-box{background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.35);border-radius:12px;
+    padding:16px 18px;line-height:1.75;font-size:14px;color:#ffe1a1;margin-top:22px}
+  footer{color:var(--muted);font-size:13px;line-height:1.85;text-align:center;margin-top:40px}
   a{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+    background:#1e2a52;border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:999px;
+    font-size:14px;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:560px){h1{font-size:31px}.code{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Muse 邀请码<span class="grad">共享池</span></h1>
-  <p class="sub">免费互助分享 Muse 邀请码。复制任意一个邀请码，加入 Muse 后在 <b>48 小时内</b>到设置里兑换，你和分享者就能各得 <b>10 亿 Muse 词元</b>（以 Muse 邀请/兑换页面条款为准）。邀请码完全免费，请勿付费购买，也不要向任何人提供密码或验证码。</p>
 
-  <div class="panel">
-    <h2>怎么兑换</h2>
-    <div class="steps">
-      <div class="step"><b>1. 先保存邀请码</b>从下方列表复制一个 6 位邀请码。</div>
-      <div class="step"><b>2. 加入 Muse</b>打开 <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a> 注册加入。只打开链接不算兑换。</div>
-      <div class="step"><b>3. 48 小时内填码</b>手机 App：设置 &gt; Redeem referral code；网页版：Settings &gt; General &gt; Usage &gt; Redeem invite code。手动输入邀请码并确认，一个账号只能兑换一次。</div>
+  <header class="hero">
+    <div class="gift">🎁</div>
+    <h1>Muse 邀请码<span class="grad">共享池</span></h1>
+    <p class="sub">免费互助分享 Muse 邀请码。复制任意一个邀请码，加入 Muse 后在 <b>48 小时内</b>到设置里兑换，你和分享者就能各得 <b>10 亿 Muse 词元</b>（以 Muse 邀请/兑换页面条款为准）。</p>
+    <div class="hero-btns">
+      <button id="randomBtn">🎲 随机抽一个邀请码</button>
+      <a class="btn ghost" href="#submit">提交我的邀请码</a>
+      <a class="btn ghost" href="https://muse.ai/join" target="_blank" rel="noopener">去 muse.ai/join 加入 →</a>
     </div>
-  </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="statCodes">–</div><div class="lbl">池中邀请码</div></div>
+      <div class="stat"><div class="num">10 亿</div><div class="lbl">双方各得词元</div></div>
+      <div class="stat"><div class="num">48 小时</div><div class="lbl">加入后兑换窗口</div></div>
+      <div class="stat"><div class="num">¥0</div><div class="lbl">完全免费互助</div></div>
+    </div>
+  </header>
 
-  <div class="panel">
-    <h2>提交我的邀请码</h2>
+  <section class="panel">
+    <h2>📋 怎么兑换（3 步）</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>先保存邀请码</b>从下方列表复制一个 6 位邀请码，先存好再注册。</div>
+      <div class="step"><span class="n">2</span><b>加入 Muse</b>打开 <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a> 注册加入。注意：只打开链接不算兑换。</div>
+      <div class="step"><span class="n">3</span><b>48 小时内手动填码</b>手机 App：设置 &gt; Redeem referral code；网页版：Settings &gt; General &gt; Usage &gt; Redeem invite code。输入邀请码并确认，一个账号只能兑换一次，超时入口会消失。</div>
+    </div>
+    <div class="hint" style="margin-top:18px">⏰ 算算你的兑换截止时间：选一下你加入 Muse 的时间</div>
+    <div class="deadline" style="margin-top:10px">
+      <input type="datetime-local" id="joinTime">
+      <span id="deadlineOut"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="codes">
+    <div class="toolbar">
+      <h2>🎟️ 可用邀请码 <span class="badge" id="countBadge">加载中…</span></h2>
+      <button class="ghost" id="refreshBtn">↻ 刷新列表</button>
+    </div>
+    <div class="filters">
+      <input id="searchInput" maxlength="6" placeholder="搜索邀请码…" autocomplete="off">
+      <select id="sortSelect">
+        <option value="new">最新发布优先</option>
+        <option value="remain">剩余次数优先</option>
+      </select>
+    </div>
+    <div class="codes" id="codeList"></div>
+    <div class="hint">剩余次数为分享者自报，实际以 Muse 兑换页显示为准，先到先得。如果某个码提示已用完/无效，换一个再试即可。兑换成功后，欢迎把你自己的邀请码也提交进来互助。</div>
+  </section>
+
+  <section class="panel" id="submit">
+    <h2>🤝 提交我的邀请码</h2>
     <div class="row">
       <input id="codeInput" maxlength="6" placeholder="6 位邀请码，如 YHDWU8" autocomplete="off">
-      <input id="remainInput" class="small" type="number" min="0" max="99" placeholder="剩余次数（可选）">
+      <input id="remainInput" type="number" min="0" max="99" placeholder="剩余次数（可选）">
       <button id="submitBtn">提交分享</button>
     </div>
     <div class="hint" id="submitHint"></div>
     <div class="msg" id="submitMsg"></div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="toolbar">
-      <h2>可用邀请码 <span class="badge" id="countBadge">加载中…</span></h2>
-      <button class="ghost" id="refreshBtn">刷新列表</button>
-    </div>
-    <div class="codes" id="codeList"></div>
-    <div class="hint">剩余次数为分享者自报、更新时间见卡片，实际以 Muse 兑换页显示为准，先到先得。兑换成功欢迎回来再提交你自己的邀请码互助。</div>
-  </div>
+  <section class="panel faq">
+    <h2>❓ 常见问题</h2>
+    <details>
+      <summary>邀请码要钱吗？会不会是骗局？</summary>
+      <p>完全免费。邀请码是 Muse 官方的互惠机制：你兑换成功，你和分享者各得 10 亿词元，所以大家愿意免费分享。任何向你收费卖码、或索要密码/验证码的人都是骗子，不要理会。</p>
+    </details>
+    <details>
+      <summary>为什么必须在 48 小时内兑换？</summary>
+      <p>这是 Muse 的规则：兑换入口只在加入后 48 小时内显示，超时就消失且无法补填。所以建议先保存邀请码再注册，注册后第一时间去设置里兑换。</p>
+    </details>
+    <details>
+      <summary>兑换时提示无效 / 已用完怎么办？</summary>
+      <p>先核对 6 位字符有没有输错（注意数字 0 和字母 O、数字 1 和字母 I 的区别）；确认无误仍提示无效或用完，说明这个码次数已耗尽，回到列表换一个码再试即可，一个账号成功兑换一次即可。</p>
+    </details>
+    <details>
+      <summary>我提交邀请码有什么好处？</summary>
+      <p>别人用你的码兑换成功时，你也会获得 10 亿词元。提交即表示你同意公开分享该邀请码；码用完后可以回来更新剩余次数或关闭帖子。</p>
+    </details>
+    <details>
+      <summary>这个网站是官方的吗？</summary>
+      <p>不是。本站是用户自发搭建的互助分享页，与 Meta / Muse 官方无关；邀请码归各自分享者所有，奖励条款以 Muse 邀请/兑换页面显示为准。</p>
+    </details>
+  </section>
+
+  <div class="warn-box">⚠️ 安全提醒：邀请码完全免费，请勿付费购买；不要向任何人提供你的密码、短信或邮箱验证码；兑换只在 Muse 官方 App / muse.ai 的设置里完成。</div>
 
   <footer>
-    本站为用户自发互助分享，与 Meta / Muse 官方无关。邀请码归各自分享者所有，兑换成功时分享者也会获得奖励。<br>
-    Free mutual sharing of Muse invite codes. Redeem within 48 hours of joining; both sides get 1 billion Muse tokens per Muse's invite terms. Never pay for a code.
+    Muse 邀请码共享池 · 用户互助分享，与 Meta / Muse 官方无关<br>
+    Free mutual sharing of Muse invite codes — redeem within 48 hours of joining, both sides get 1 billion Muse tokens per Muse's invite terms. Never pay for a code, never share your password.
   </footer>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
 /* ===== 配置：部署后按需修改 =====
@@ -94,53 +190,75 @@
 const CONFIG = {
   API_BASE: "",
   GITHUB_REPO: "Donyzai/s",
-  SEED_CODES: [{ code: "YHDWU8", remaining: null, note: "站长分享", date: "2026-12-27" }]
+  SEED_CODES: [{ code: "YHDWU8", remaining: null, note: "站长分享", date: "2026-12-27", hot: true }]
 };
 
 const $ = id => document.getElementById(id);
 const CODE_RE = /^[A-Z0-9]{6}$/;
+let ALL_CODES = [];
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-async function copyCode(code, btn){
-  try{ await navigator.clipboard.writeText(code); }
-  catch(e){
-    const ta=document.createElement("textarea"); ta.value=code; document.body.appendChild(ta);
-    ta.select(); document.execCommand("copy"); ta.remove();
-  }
-  const old=btn.textContent; btn.textContent="已复制 ✓";
-  setTimeout(()=>btn.textContent=old,1600);
+let toastTimer;
+function toast(text){
+  const t=$("toast"); t.textContent=text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
 }
 
-function render(codes){
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok;
+  }
+}
+async function copyCode(code){
+  await copyText(code);
+  toast("邀请码 " + code + " 已复制，去 muse.ai/join 加入后 48 小时内兑换 🎉");
+}
+
+function render(){
+  const q=$("searchInput").value.trim().toUpperCase();
+  const sort=$("sortSelect").value;
+  let codes=ALL_CODES.filter(c=>!q||c.code.includes(q));
+  codes.sort((a,b)=>{
+    if(sort==="remain") return (b.remaining??-1)-(a.remaining??-1);
+    return String(b.date||"").localeCompare(String(a.date||""));
+  });
+  $("countBadge").textContent = ALL_CODES.length + " 个";
+  $("statCodes").textContent = ALL_CODES.length;
   const list=$("codeList");
-  $("countBadge").textContent = codes.length + " 个";
-  if(!codes.length){ list.innerHTML='<div class="hint">暂时没有邀请码，来提交第一个吧。</div>'; return; }
+  if(!codes.length){
+    list.innerHTML='<div class="hint">'+(q?"没有找到匹配的邀请码。":"暂时没有邀请码，来提交第一个吧。")+'</div>';
+    return;
+  }
   list.innerHTML = codes.map(c=>`
-    <div class="code-card">
+    <div class="code-card${c.hot?" hot":""}">
+      ${c.hot?'<span class="tag">站长推荐</span>':""}
       <div class="code">${esc(c.code)}</div>
       <div class="meta">
-        ${c.remaining!=null?`剩余约 ${esc(c.remaining)} 次`:"剩余次数以兑换页为准"}
+        ${c.remaining!=null?`剩余约 <b style="color:var(--ok)">${esc(c.remaining)}</b> 次`:"剩余次数以兑换页为准"}
         ${c.date?`<br>发布于 ${esc(c.date)}`:""}
         ${c.note?`<br>${esc(c.note)}`:""}
       </div>
-      <button class="ghost" onclick="copyCode('${esc(c.code)}',this)">复制邀请码</button>
+      <div class="card-btns">
+        <button class="ghost" onclick="copyCode('${esc(c.code)}')">复制邀请码</button>
+        ${c.url?`<a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">原帖</a>`:""}
+      </div>
     </div>`).join("");
 }
 
 async function loadCodes(){
   const seen=new Map();
   for(const c of CONFIG.SEED_CODES) seen.set(c.code,{...c});
-  // 1) 后端 API（免登录版）
   if(CONFIG.API_BASE){
     try{
       const r=await fetch(CONFIG.API_BASE.replace(/\/$/,"")+"/api/codes");
       if(r.ok){ const data=await r.json();
-        for(const c of (data.codes||[])) if(CODE_RE.test(c.code)) seen.set(c.code,c);
+        for(const c of (data.codes||[])) if(CODE_RE.test(c.code)&&!seen.has(c.code)) seen.set(c.code,c);
       }
     }catch(e){/* 忽略，走 GitHub 兜底 */}
   }
-  // 2) GitHub Issues（简单版数据源）
   try{
     const r=await fetch(`https://api.github.com/repos/${CONFIG.GITHUB_REPO}/issues?state=open&per_page=100`);
     if(r.ok){
@@ -150,14 +268,15 @@ async function loadCodes(){
         const m=(it.title||"").toUpperCase().match(/\b[A-Z0-9]{6}\b/);
         if(!m) continue;
         const code=m[0];
-        if(seen.has(code)) continue;
+        if(seen.has(code)){ if(!seen.get(code).url) seen.get(code).url=it.html_url; continue; }
         const rm=((it.title||"")+" "+(it.body||"")).match(/还剩\s*(\d+)\s*次|剩余\s*(\d+)\s*次/);
-        seen.set(code,{code,remaining:rm?(rm[1]||rm[2]):null,
-          date:(it.created_at||"").slice(0,10),note:""});
+        seen.set(code,{code,remaining:rm?Number(rm[1]||rm[2]):null,
+          date:(it.created_at||"").slice(0,10),note:"",url:it.html_url});
       }
     }
   }catch(e){/* 离线时只显示种子码 */}
-  render([...seen.values()]);
+  ALL_CODES=[...seen.values()];
+  render();
 }
 
 async function submitCode(){
@@ -177,7 +296,7 @@ async function submitCode(){
       const data=await r.json().catch(()=>({}));
       if(r.ok){
         msg.className="msg ok";
-        msg.textContent=data.duplicate?"这个邀请码已经在池子里了 ✓":"提交成功，感谢互助 ✓ 已出现在下方列表。";
+        msg.textContent=data.duplicate?"这个邀请码已经在池子里了，已为你更新剩余次数 ✓":"提交成功，感谢互助 ✓ 已出现在上方列表。";
         $("codeInput").value=""; $("remainInput").value="";
         loadCodes();
       }else{
@@ -187,7 +306,6 @@ async function submitCode(){
       msg.className="msg err"; msg.textContent="网络错误，稍后再试。";
     }finally{ $("submitBtn").disabled=false; }
   }else{
-    // GitHub Issues 方式：打开预填好的发帖页
     const title=`[邀请码] ${code} — 免费分享，双方各得 10 亿 Muse 词元`;
     const body=[
       `免费分享我本人的 Muse 邀请码：**${code}**${remaining?`（还剩 ${remaining} 次，先到先得）`:"（剩余次数以 Muse 邀请页显示为准）"}。`,
@@ -209,12 +327,36 @@ async function submitCode(){
   }
 }
 
+/* 48 小时截止计算 */
+$("joinTime").addEventListener("change",e=>{
+  const out=$("deadlineOut");
+  if(!e.target.value){ out.textContent=""; return; }
+  const deadline=new Date(new Date(e.target.value).getTime()+48*3600*1000);
+  const left=deadline-Date.now();
+  const fmt=deadline.toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  if(left<=0){ out.textContent=`兑换窗口已于 ${fmt} 结束 😢`; out.style.color="#ff8a8a"; }
+  else{
+    const h=Math.floor(left/3600000), m=Math.floor(left%3600000/60000);
+    out.textContent=`请在 ${fmt} 前兑换（还剩约 ${h} 小时 ${m} 分钟）`;
+    out.style.color=left<6*3600000?"var(--warn)":"var(--ok)";
+  }
+});
+
+$("randomBtn").addEventListener("click",async()=>{
+  if(!ALL_CODES.length){ toast("邀请码还在加载，稍等一下"); return; }
+  const c=ALL_CODES[Math.floor(Math.random()*ALL_CODES.length)];
+  await copyText(c.code);
+  toast("🎲 抽到邀请码 " + c.code + "，已复制到剪贴板");
+  document.getElementById("codes").scrollIntoView({behavior:"smooth"});
+});
 $("submitHint").textContent = CONFIG.API_BASE
   ? "免登录提交，只需填写你的 6 位邀请码。提交即表示你同意公开分享该码，兑换成功时你也会获得奖励。"
-  : "提交会跳转到 GitHub 发一条帖子（需要 GitHub 账号），发帖后邀请码自动出现在下方列表。";
+  : "提交会跳转到 GitHub 发一条帖子（需要 GitHub 账号），发帖后邀请码自动出现在上方列表。提交即表示你同意公开分享该码。";
 $("submitBtn").addEventListener("click",submitCode);
 $("codeInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitCode()});
-$("refreshBtn").addEventListener("click",loadCodes);
+$("refreshBtn").addEventListener("click",()=>{loadCodes();toast("列表已刷新");});
+$("searchInput").addEventListener("input",render);
+$("sortSelect").addEventListener("change",render);
 loadCodes();
 </script>
 </body>
