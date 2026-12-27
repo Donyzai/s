@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse 邀请码共享池 — 免费互助，双方各得 10 亿词元</title>
+<meta name="description" content="Muse 邀请码免费共享：复制邀请码，加入 Muse 后 48 小时内在设置里兑换，双方各得 10 亿 Muse 词元。也可以免登录提交你自己的邀请码互助。">
+<style>
+  :root{
+    --bg:#0b1020; --card:#151b33; --card2:#1b2342; --text:#eef1ff; --muted:#9aa6cc;
+    --accent:#6ea8ff; --accent2:#9b7bff; --ok:#3ddc97; --border:#28315c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1000px 500px at 50% -10%,#24306b 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:34px;margin:0 0 10px;line-height:1.25}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);line-height:1.7;margin:0 0 28px}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px}
+  .panel h2{margin:0 0 14px;font-size:19px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .step{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px;line-height:1.65;font-size:14px;color:var(--muted)}
+  .step b{color:var(--text);display:block;margin-bottom:6px;font-size:15px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1;min-width:160px;background:#0d1330;border:1px solid var(--border);border-radius:10px;
+    color:var(--text);padding:13px 14px;font-size:16px;outline:none;text-transform:uppercase;letter-spacing:2px}
+  input:focus{border-color:var(--accent)}
+  input.small{flex:0 0 150px;text-transform:none;letter-spacing:0}
+  button{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600;
+    padding:13px 22px;border-radius:10px;font-size:15px;cursor:pointer}
+  button:hover{opacity:.92}
+  button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;font-size:14px}
+  .hint{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
+  .msg{margin-top:12px;font-size:14px;line-height:1.6}
+  .msg.ok{color:var(--ok)} .msg.err{color:#ff8a8a}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar h2{margin:0}
+  .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .code-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .code{font-size:26px;font-weight:700;letter-spacing:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .meta{color:var(--muted);font-size:13px;margin:8px 0 14px;line-height:1.6}
+  .badge{display:inline-block;background:rgba(61,220,151,.15);color:var(--ok);border-radius:999px;
+    padding:2px 10px;font-size:12px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+  footer{color:var(--muted);font-size:13px;line-height:1.8;text-align:center;margin-top:36px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Muse 邀请码<span class="grad">共享池</span></h1>
+  <p class="sub">免费互助分享 Muse 邀请码。复制任意一个邀请码，加入 Muse 后在 <b>48 小时内</b>到设置里兑换，你和分享者就能各得 <b>10 亿 Muse 词元</b>（以 Muse 邀请/兑换页面条款为准）。邀请码完全免费，请勿付费购买，也不要向任何人提供密码或验证码。</p>
+
+  <div class="panel">
+    <h2>怎么兑换</h2>
+    <div class="steps">
+      <div class="step"><b>1. 先保存邀请码</b>从下方列表复制一个 6 位邀请码。</div>
+      <div class="step"><b>2. 加入 Muse</b>打开 <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a> 注册加入。只打开链接不算兑换。</div>
+      <div class="step"><b>3. 48 小时内填码</b>手机 App：设置 &gt; Redeem referral code；网页版：Settings &gt; General &gt; Usage &gt; Redeem invite code。手动输入邀请码并确认，一个账号只能兑换一次。</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>提交我的邀请码</h2>
+    <div class="row">
+      <input id="codeInput" maxlength="6" placeholder="6 位邀请码，如 YHDWU8" autocomplete="off">
+      <input id="remainInput" class="small" type="number" min="0" max="99" placeholder="剩余次数（可选）">
+      <button id="submitBtn">提交分享</button>
+    </div>
+    <div class="hint" id="submitHint"></div>
+    <div class="msg" id="submitMsg"></div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <h2>可用邀请码 <span class="badge" id="countBadge">加载中…</span></h2>
+      <button class="ghost" id="refreshBtn">刷新列表</button>
+    </div>
+    <div class="codes" id="codeList"></div>
+    <div class="hint">剩余次数为分享者自报、更新时间见卡片，实际以 Muse 兑换页显示为准，先到先得。兑换成功欢迎回来再提交你自己的邀请码互助。</div>
+  </div>
+
+  <footer>
+    本站为用户自发互助分享，与 Meta / Muse 官方无关。邀请码归各自分享者所有，兑换成功时分享者也会获得奖励。<br>
+    Free mutual sharing of Muse invite codes. Redeem within 48 hours of joining; both sides get 1 billion Muse tokens per Muse's invite terms. Never pay for a code.
+  </footer>
+</div>
+
+<script>
+/* ===== 配置：部署后按需修改 =====
+   API_BASE：免登录提交后端（Cloudflare Worker）地址，部署后填入，如 "https://muse-pool.xxx.workers.dev"
+             留空时自动使用 GitHub Issues 方式提交（提交者需 GitHub 账号）。
+   GITHUB_REPO：存放邀请码帖子的仓库，列表会从这里的 Issues 读取。 */
+const CONFIG = {
+  API_BASE: "",
+  GITHUB_REPO: "Donyzai/s",
+  SEED_CODES: [{ code: "YHDWU8", remaining: null, note: "站长分享", date: "2026-12-27" }]
+};
+
+const $ = id => document.getElementById(id);
+const CODE_RE = /^[A-Z0-9]{6}$/;
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function copyCode(code, btn){
+  try{ await navigator.clipboard.writeText(code); }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=code; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent="已复制 ✓";
+  setTimeout(()=>btn.textContent=old,1600);
+}
+
+function render(codes){
+  const list=$("codeList");
+  $("countBadge").textContent = codes.length + " 个";
+  if(!codes.length){ list.innerHTML='<div class="hint">暂时没有邀请码，来提交第一个吧。</div>'; return; }
+  list.innerHTML = codes.map(c=>`
+    <div class="code-card">
+      <div class="code">${esc(c.code)}</div>
+      <div class="meta">
+        ${c.remaining!=null?`剩余约 ${esc(c.remaining)} 次`:"剩余次数以兑换页为准"}
+        ${c.date?`<br>发布于 ${esc(c.date)}`:""}
+        ${c.note?`<br>${esc(c.note)}`:""}
+      </div>
+      <button class="ghost" onclick="copyCode('${esc(c.code)}',this)">复制邀请码</button>
+    </div>`).join("");
+}
+
+async function loadCodes(){
+  const seen=new Map();
+  for(const c of CONFIG.SEED_CODES) seen.set(c.code,{...c});
+  // 1) 后端 API（免登录版）
+  if(CONFIG.API_BASE){
+    try{
+      const r=await fetch(CONFIG.API_BASE.replace(/\/$/,"")+"/api/codes");
+      if(r.ok){ const data=await r.json();
+        for(const c of (data.codes||[])) if(CODE_RE.test(c.code)) seen.set(c.code,c);
+      }
+    }catch(e){/* 忽略，走 GitHub 兜底 */}
+  }
+  // 2) GitHub Issues（简单版数据源）
+  try{
+    const r=await fetch(`https://api.github.com/repos/${CONFIG.GITHUB_REPO}/issues?state=open&per_page=100`);
+    if(r.ok){
+      const issues=await r.json();
+      for(const it of issues){
+        if(it.pull_request) continue;
+        const m=(it.title||"").toUpperCase().match(/\b[A-Z0-9]{6}\b/);
+        if(!m) continue;
+        const code=m[0];
+        if(seen.has(code)) continue;
+        const rm=((it.title||"")+" "+(it.body||"")).match(/还剩\s*(\d+)\s*次|剩余\s*(\d+)\s*次/);
+        seen.set(code,{code,remaining:rm?(rm[1]||rm[2]):null,
+          date:(it.created_at||"").slice(0,10),note:""});
+      }
+    }
+  }catch(e){/* 离线时只显示种子码 */}
+  render([...seen.values()]);
+}
+
+async function submitCode(){
+  const code=$("codeInput").value.trim().toUpperCase();
+  const remaining=$("remainInput").value.trim();
+  const msg=$("submitMsg"); msg.className="msg"; msg.textContent="";
+  if(!CODE_RE.test(code)){
+    msg.className="msg err"; msg.textContent="邀请码应为 6 位字母/数字，请检查后重试。"; return;
+  }
+  if(CONFIG.API_BASE){
+    $("submitBtn").disabled=true;
+    try{
+      const r=await fetch(CONFIG.API_BASE.replace(/\/$/,"")+"/api/codes",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({code,remaining:remaining?Number(remaining):null})
+      });
+      const data=await r.json().catch(()=>({}));
+      if(r.ok){
+        msg.className="msg ok";
+        msg.textContent=data.duplicate?"这个邀请码已经在池子里了 ✓":"提交成功，感谢互助 ✓ 已出现在下方列表。";
+        $("codeInput").value=""; $("remainInput").value="";
+        loadCodes();
+      }else{
+        msg.className="msg err"; msg.textContent="提交失败："+(data.error||r.status);
+      }
+    }catch(e){
+      msg.className="msg err"; msg.textContent="网络错误，稍后再试。";
+    }finally{ $("submitBtn").disabled=false; }
+  }else{
+    // GitHub Issues 方式：打开预填好的发帖页
+    const title=`[邀请码] ${code} — 免费分享，双方各得 10 亿 Muse 词元`;
+    const body=[
+      `免费分享我本人的 Muse 邀请码：**${code}**${remaining?`（还剩 ${remaining} 次，先到先得）`:"（剩余次数以 Muse 邀请页显示为准）"}。`,
+      ``,
+      `加入链接：https://muse.ai/join`,
+      ``,
+      `新用户加入后，请在 **48 小时内**兑换邀请码，双方各得 **10 亿 Muse 词元**（以 Muse 邀请/兑换页面条款为准）。`,
+      ``,
+      `兑换方式：`,
+      `- 手机 App：设置 > Redeem referral code，手动输入 \`${code}\` 并确认`,
+      `- 网页版：Settings > General > Usage > Redeem invite code，手动输入 \`${code}\` 并确认`,
+      ``,
+      `披露：这是我本人的邀请码，你兑换成功时我也会获得同样的奖励，属于互惠分享。邀请码完全免费，请勿付费购买，也不要向任何人提供密码或验证码。`
+    ].join("\n");
+    const url=`https://github.com/${CONFIG.GITHUB_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    window.open(url,"_blank","noopener");
+    msg.className="msg ok";
+    msg.textContent="已打开 GitHub 发帖页，点 Submit new issue 后你的邀请码就会出现在列表里。";
+  }
+}
+
+$("submitHint").textContent = CONFIG.API_BASE
+  ? "免登录提交，只需填写你的 6 位邀请码。提交即表示你同意公开分享该码，兑换成功时你也会获得奖励。"
+  : "提交会跳转到 GitHub 发一条帖子（需要 GitHub 账号），发帖后邀请码自动出现在下方列表。";
+$("submitBtn").addEventListener("click",submitCode);
+$("codeInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitCode()});
+$("refreshBtn").addEventListener("click",loadCodes);
+loadCodes();
+</script>
+</body>
+</html>
