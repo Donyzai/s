@@ -101,7 +101,42 @@
     background:#1e2a52;border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:999px;
     font-size:14px;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media(max-width:560px){h1{font-size:31px}.code{font-size:24px}}
+  img{max-width:100%}
+  @media(max-width:640px){
+    body{overflow-x:hidden}
+    .wrap{padding:26px 14px calc(56px + env(safe-area-inset-bottom))}
+    .hero{margin-bottom:22px}
+    .hero .gift{font-size:42px}
+    h1{font-size:30px;margin:10px 0 10px}
+    .sub{font-size:15px;line-height:1.75;text-align:left}
+    .hero-btns{flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
+    .hero-btns button,.hero-btns a.btn{width:100%;text-align:center;padding:15px 16px;font-size:16px;border-radius:12px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+    .stat{padding:14px 8px;border-radius:12px}
+    .stat .num{font-size:23px}
+    .panel{padding:18px 15px;border-radius:14px;margin-top:16px}
+    .panel h2{font-size:18px}
+    .steps{grid-template-columns:1fr;gap:10px}
+    .step{padding:15px}
+    .row{flex-direction:column}
+    .row input,.row select,.row button{width:100%;min-width:0!important}
+    #remainInput{width:100%}
+    button,a.btn{min-height:48px}
+    .toolbar{flex-direction:column;align-items:flex-start}
+    .filters{flex-direction:column}
+    .filters input,.filters select,.filters button{width:100%;min-width:0!important}
+    .codes{grid-template-columns:1fr;gap:12px}
+    .code-card{padding:18px 16px}
+    .code{font-size:30px;letter-spacing:6px}
+    .card-btns{flex-direction:column}
+    .card-btns button,.card-btns a.btn{width:100%;text-align:center;padding:14px}
+    .deadline{flex-direction:column;align-items:stretch}
+    .deadline input,.deadline button{width:100%}
+    .faq details{padding:14px 15px}
+    .toast{width:calc(100vw - 32px);text-align:center;bottom:calc(18px + env(safe-area-inset-bottom))}
+    footer{font-size:12px}
+  }
+  @media(max-width:380px){h1{font-size:27px}.code{font-size:26px;letter-spacing:4px}.stat .num{font-size:20px}}
 </style>
 </head>
 <body>
