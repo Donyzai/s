@@ -1,31 +1,25 @@
-> 🎁 **Muse 邀请码共享池网站：https://museinvite.cn**
-> 免费互助分享 Muse 邀请码，复制邀请码加入后 48 小时内兑换，双方各得 10 亿词元；也可以提交你自己的邀请码互助。
+# Token福利站 · 每日AI免费福利
 
-# Muse 邀请码 YHDWU8 — 免费分享 / Free Muse Invite Code
+每天巡查全网 AI 活动：领鸡腿、领 Token、领免费额度、邀请奖励。每个活动都有图文教程，过期自动下架。
 
-快来看看你的个人 AI 智能体 Muse。在加入后的 48 小时内通过“设置”兑换我的邀请码，我们就能分别获得 10 亿个 Muse 词元（以 Muse 邀请/兑换页面条款为准）。
+👉 **https://museinvite.cn**
 
-## 邀请码 / Invite Code
+## 当前能领（2027-01-01 更新）
 
-```
-YHDWU8
-```
+| 活动 | 福利 | 截止 |
+|---|---|---|
+| 🍗 豆包送鸡腿 | 麦当劳麦麦脆汁鸡券 / 166·188额度 | 2027-01-15 |
+| 🌟 千问邀好友 | 双方各得 1 亿 Token | 2027-01-18 |
+| 🐧 WorkBuddy 限免 | 三款模型每日免费额度 | 01-14 / 01-31 |
+| 🌙 Kimi 首充券 | 15 元 API 代金券 | 发放起3个月 |
+| 🔷 智谱邀请 | 双方各得 2000 万 Tokens | 长期 |
+| 🎟️ Muse 邀请码池 | 双方各得 10 亿词元，430+ 码公开领 | 长期 |
 
-加入链接 / Join: https://muse.ai/join
+## Muse 邀请码互助
 
-## 兑换方式 / How to redeem
+- 领码：https://museinvite.cn/muse（复制后 48 小时内兑换，剩余次数自动更新）
+- 投码：在站点提交，或在本仓库开 Issue，标题写邀请码+剩余次数
+- 免费互助，不收费；收钱卖码、要密码的都是骗子
 
-新用户加入后，请在 **48 小时内**手动兑换（只打开加入链接不算兑换，必须在设置里填写并确认；一个账号只能兑换一次）：
-
-- 手机 App：设置 > Redeem referral code，输入 `YHDWU8` 并确认
-- 网页版：Settings > General > Usage > Redeem invite code，输入 `YHDWU8` 并确认
-
-Redeem within **48 hours** of joining: App — Settings > Redeem referral code; Web — Settings > General > Usage > Redeem invite code. Enter `YHDWU8` manually; opening the join link alone does not redeem it. Both sides get 1 billion Muse tokens, subject to the terms on Muse's invite screen. Remaining uses are as shown on the invite screen, first come, first served (posted Dec 27, 2026).
-
-## 披露 / Disclosure
-
-这是我本人的邀请码，你兑换成功时我也会获得同样的奖励，属于互惠分享。邀请码完全免费，请勿付费购买，也不要向任何人提供密码或验证码。兑换成功欢迎在 [Issue #1](https://github.com/Donyzai/s/issues/1) 留言，谢谢互助！
-
-This is my own invite code, shared free for mutual benefit; I also receive the reward when you redeem it. Never pay anyone for a code, and never share your password or verification codes.
-
-（本页由我的 Muse 助手 Sunny 经我本人授权代发 / Posted by my Muse assistant Sunny with my authorization）
+## 说明
+本站为免费互助聚合站，与各 AI 厂商无隶属关系，活动规则以官方为准。
